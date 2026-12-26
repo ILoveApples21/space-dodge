@@ -18,6 +18,7 @@ const gameoverSound = document.getElementById("gameoverSound");
 const powerupEl = document.getElementById("powerup");
 const gameOverBox = document.getElementById("gameover");
 const gameArea = document.getElementById("game");
+let playerTop = gameArea.clientHeight - 200;
 const restartBtn = document.getElementById("restart");
 const scoreBox = document.getElementById("score");
 const player = document.getElementById("player");
@@ -142,6 +143,7 @@ for (const b of blocks) {
 }
 powerup.el.style.left = powerup.x + "px";
 bestBox.textContent = "Best: " + bestScore;
+player.style.top = playerTop + "px";
 
 const stars = [];
 for (let i = 0; i < 30; i++) {
@@ -160,7 +162,7 @@ const gameLoop = setInterval(() => {
   if (gameOver) {
     return;
   }
-  if (Math.abs(powerup.y - 600) < 40 && Math.abs(powerup.x - playerLeft) < 40) {
+  if (Math.abs(powerup.y - playerTop) < 40 && Math.abs(powerup.x - playerLeft) < 40) {
     powerupSound.currentTime = 0;
     powerupSound.play();
     hasShield = true;
@@ -186,7 +188,7 @@ const gameLoop = setInterval(() => {
       speed += 0.3;
       scoreBox.textContent = score;
     }
-    if (Math.abs(b.y - 600) < 30 && Math.abs(b.x - playerLeft) < 35) {
+    if (Math.abs(b.y - playerTop) < 30 && Math.abs(b.x - playerLeft) < 35) {
       if (hasShield) {
         hasShield = false;
         b.y = -500;
