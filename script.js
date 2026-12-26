@@ -19,7 +19,6 @@ const gameOverBox = document.getElementById("gameover");
 const gameArea = document.getElementById("game");
 let playerTop = gameArea.clientHeight - 200;
 let playerLeft = gameArea.clientWidth / 2 - 25;
-player.style.top = playerTop + "px";
 const restartBtn = document.getElementById("restart");
 const scoreBox = document.getElementById("score");
 const player = document.getElementById("player");
@@ -144,6 +143,7 @@ for (const b of blocks) {
 }
 powerup.el.style.left = powerup.x + "px";
 player.style.left = playerLeft + "px";
+player.style.top = playerTop + "px";
 bestBox.textContent = "Best: " + bestScore;
 
 const stars = [];
