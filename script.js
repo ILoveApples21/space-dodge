@@ -143,7 +143,6 @@ for (const b of blocks) {
 }
 powerup.el.style.left = powerup.x + "px";
 bestBox.textContent = "Best: " + bestScore;
-player.style.top = playerTop + "px";
 
 const stars = [];
 for (let i = 0; i < 30; i++) {
@@ -162,7 +161,12 @@ const gameLoop = setInterval(() => {
   if (gameOver) {
     return;
   }
-  if (Math.abs(powerup.y - playerTop) < 40 && Math.abs(powerup.x - playerLeft) < 40) {
+  playerTop = gameArea.clientHeight - 200;
+  player.style.top = playerTop + "px";
+  if (
+    Math.abs(powerup.y - playerTop) < 40 &&
+    Math.abs(powerup.x - playerLeft) < 40
+  ) {
     powerupSound.currentTime = 0;
     powerupSound.play();
     hasShield = true;
@@ -201,7 +205,7 @@ const gameLoop = setInterval(() => {
         if (score > bestScore) {
           bestScore = score;
           localStorage.setItem("best", bestScore);
-          bestBox.textContent= "Best: " + bestScore;
+          bestBox.textContent = "Best: " + bestScore;
         }
       }
     }
@@ -234,6 +238,6 @@ const gameLoop = setInterval(() => {
     player.style.filter =
       "drop-shadow(0 0 15px #22d3ee) drop-shadow(0 0 25px #ffd700)";
   } else {
-    player.style.filter = "drop-shadow(0 0 15px #22d3ee)";
+    player.style.filter = "drop-shadow(0 0 15px #506b6f)";
   }
 }, 20);
