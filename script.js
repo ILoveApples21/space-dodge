@@ -149,7 +149,7 @@ bestBox.textContent = "Best: " + bestScore;
 const stars = [];
 for (let i = 0; i < 30; i++) {
   const star = document.createElement("div");
-  const y = Math.random() * window.innerHeight;
+  const y = Math.random() * gameArea.clientHeight;
   star.className = "star";
   star.style.left = Math.random() * gameArea.clientWidth + "px";
   star.style.top = y + "px";
@@ -176,7 +176,7 @@ const gameLoop = setInterval(() => {
   }
   powerup.y += speed * powerup.spd;
   powerup.el.style.top = powerup.y + "px";
-  if (powerup.y > window.innerHeight) {
+  if (powerup.y > gameArea.clientHeight) {
     powerup.y = -Math.random() * 3000;
     powerup.x = Math.random() * (gameArea.clientWidth - 30);
     powerup.el.style.left = powerup.x + "px";
@@ -186,7 +186,7 @@ const gameLoop = setInterval(() => {
     b.el.style.top = b.y + "px";
     b.rot += b.rotSpd;
     b.el.style.transform = "rotate(" + b.rot + "deg)";
-    if (b.y > window.innerHeight) {
+    if (b.y > gameArea.clientHeight) {
       b.y = -Math.floor(Math.random() * 400);
       b.x = Math.floor(Math.random() * (gameArea.clientWidth - 50));
       b.el.style.left = b.x + "px";
@@ -215,7 +215,7 @@ const gameLoop = setInterval(() => {
   for (const s of stars) {
     s.y += s.spd;
     s.el.style.top = s.y + "px";
-    if (s.y > window.innerHeight) {
+    if (s.y > gameArea.clientHeight) {
       s.y = 0;
     }
   }
