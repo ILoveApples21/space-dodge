@@ -1,6 +1,5 @@
 let rightHeld = false;
 let leftHeld = false;
-let playerLeft = 300;
 let score = 0;
 let gameOver = false;
 let speed = 5;
@@ -19,6 +18,7 @@ const powerupEl = document.getElementById("powerup");
 const gameOverBox = document.getElementById("gameover");
 const gameArea = document.getElementById("game");
 let playerTop = gameArea.clientHeight - 200;
+let playerLeft = gameArea.clientWidth / 2 - 25;
 const restartBtn = document.getElementById("restart");
 const scoreBox = document.getElementById("score");
 const player = document.getElementById("player");
@@ -102,7 +102,7 @@ restartBtn.addEventListener("click", () => {
   score = 0;
   gameOverBox.style.display = "none";
   scoreBox.textContent = score;
-  playerLeft = 300;
+  playerLeft = gameArea.clientWidth / 2 - 25;
   speed = 5;
   hasShield = false;
   powerup.y = -Math.random() * 3000;
@@ -142,6 +142,7 @@ for (const b of blocks) {
   b.el.style.filter = "drop-shadow(0 0 12px " + b.color + ")";
 }
 powerup.el.style.left = powerup.x + "px";
+player.style.left = playerLeft + "px";
 bestBox.textContent = "Best: " + bestScore;
 
 const stars = [];
